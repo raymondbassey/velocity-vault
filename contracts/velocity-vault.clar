@@ -191,3 +191,95 @@
     ERR-INVALID-TOKEN
   )
 )
+
+;; Initializes additional tokens beyond the minimum required two
+(define-private (initialize-additional-tokens
+    (portfolio-id uint)
+    (tokens (list 10 principal))
+    (percentages (list 10 uint))
+    (start-index uint)
+    (count uint)
+  )
+  (begin
+    ;; Initialize remaining tokens sequentially
+    (if (< start-index (len tokens))
+      (try! (initialize-portfolio-asset start-index
+        (unwrap! (element-at tokens start-index) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages start-index) ERR-INVALID-PERCENTAGE)
+        portfolio-id
+      ))
+      true
+    )
+    (if (and (< (+ start-index u1) (len tokens)) (> count u1))
+      (try! (initialize-portfolio-asset (+ start-index u1)
+        (unwrap! (element-at tokens (+ start-index u1)) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages (+ start-index u1))
+          ERR-INVALID-PERCENTAGE
+        )
+        portfolio-id
+      ))
+      true
+    )
+    (if (and (< (+ start-index u2) (len tokens)) (> count u2))
+      (try! (initialize-portfolio-asset (+ start-index u2)
+        (unwrap! (element-at tokens (+ start-index u2)) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages (+ start-index u2))
+          ERR-INVALID-PERCENTAGE
+        )
+        portfolio-id
+      ))
+      true
+    )
+    (if (and (< (+ start-index u3) (len tokens)) (> count u3))
+      (try! (initialize-portfolio-asset (+ start-index u3)
+        (unwrap! (element-at tokens (+ start-index u3)) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages (+ start-index u3))
+          ERR-INVALID-PERCENTAGE
+        )
+        portfolio-id
+      ))
+      true
+    )
+    (if (and (< (+ start-index u4) (len tokens)) (> count u4))
+      (try! (initialize-portfolio-asset (+ start-index u4)
+        (unwrap! (element-at tokens (+ start-index u4)) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages (+ start-index u4))
+          ERR-INVALID-PERCENTAGE
+        )
+        portfolio-id
+      ))
+      true
+    )
+    (if (and (< (+ start-index u5) (len tokens)) (> count u5))
+      (try! (initialize-portfolio-asset (+ start-index u5)
+        (unwrap! (element-at tokens (+ start-index u5)) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages (+ start-index u5))
+          ERR-INVALID-PERCENTAGE
+        )
+        portfolio-id
+      ))
+      true
+    )
+    (if (and (< (+ start-index u6) (len tokens)) (> count u6))
+      (try! (initialize-portfolio-asset (+ start-index u6)
+        (unwrap! (element-at tokens (+ start-index u6)) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages (+ start-index u6))
+          ERR-INVALID-PERCENTAGE
+        )
+        portfolio-id
+      ))
+      true
+    )
+    (if (and (< (+ start-index u7) (len tokens)) (> count u7))
+      (try! (initialize-portfolio-asset (+ start-index u7)
+        (unwrap! (element-at tokens (+ start-index u7)) ERR-INVALID-TOKEN)
+        (unwrap! (element-at percentages (+ start-index u7))
+          ERR-INVALID-PERCENTAGE
+        )
+        portfolio-id
+      ))
+      true
+    )
+    (ok true)
+  )
+)
